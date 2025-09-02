@@ -1,0 +1,180 @@
+<!DOCTYPE html>  
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>&nbsp;</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header id="header">
+    <img src="CompanyLogo.jpeg" alt="My logo">
+    <h2>Free Payslip Generator</h2>
+  </header>
+
+  <div class="container">
+
+    <div class="top-section">
+      <div id="logo-upload">
+        <input type="file" id="logoInput" accept="image/*" />
+        <div id="upload-info">
+          <p>No file chosen<br>Upload Logo<br>240×240 pixels @72 DPI,<br>Maximum size of 1MB.</p>
+        </div>
+      </div>
+      <div class="month-box">
+        <label>Payslip For the Month</label>
+        <input type="month">
+      </div>
+    </div>
+
+    <!-- Company Info -->
+    <div class="row">
+      <h3>Company Name*</h3>
+      <input type="text" id="companyName" required placeholder="Company Name">
+      <input type="text" id="companyAddress" placeholder="Company Address">
+    </div>
+
+   <!-- ✅ Employee Pay Summary -->
+<h3>Employee Pay Summary*</h3>
+<div class="tables-container">
+
+  <!-- Left Table -->
+  <div class="table-box">
+    <table id="employeeTable1">
+      <thead>
+        <tr>
+          <th>Employee Details</th>
+          <th>Value</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Employee Name</b></td>
+          <td><input type="text" id="empName" placeholder="Eg: Meera Krishnan"></td>
+        </tr>
+        <tr>
+          <td><b>Pay Period</b></td>
+          <td><input type="month" id="payPeriod"></td>
+        </tr>
+        <tr>
+          <td><b>Loss of Pay Days</b></td>
+          <td><input type="number" id="lop" value="0"></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Right Table -->
+  <div class="table-box">
+    <table id="employeeTable2">
+      <thead>
+        <tr>
+          <th>Employment Info</th>
+          <th>Value</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Employee ID</b></td>
+          <td><input type="text" id="empId" placeholder="Eg: 1234"></td>
+        </tr>
+        <tr>
+          <td><b>Paid Days</b></td>
+          <td><input type="text" id="paidDays" placeholder="Eg: 22"></td>
+        </tr>
+        <tr>
+          <td><b>Pay Date</b></td>
+          <td><input type="date" id="payDate"></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<!-- ✅ Employee Pay Summary end -->
+
+<!-- ✅ Add Row Button -->
+<div style="margin-top: 15px;">
+<span class="add-row" onclick="addAnotherRow()">+ Add Another Row</span>
+
+</div>
+   
+
+    <!-- Earnings & Deductions Tables -->
+    <div class="tables-container">
+      <div class="table-box">
+        <h3>Earnings</h3>
+        <table id="earningsTable">
+          <thead>
+            <tr>
+              <th>Earnings Type</th>
+              <th>Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Basic</b></td>
+              <td><input type="number" placeholder="Enter Amount" oninput="calculateTotals()"></td>
+            </tr>
+            <tr>
+              <td><b>House Rent Allowance</b></td>
+              <td><input type="number" placeholder="Enter Amount" oninput="calculateTotals()"></td>
+            </tr>
+          </tbody>
+        </table>
+        <span class="add-row" onclick="addRow('earningsTable')">+ Add Earnings Row</span>
+        <div class="total">Total Earnings: ₹ <span id="totalEarningsSummary">00.00</span></div>
+      </div>
+
+      <div class="table-box">
+        <h3>Deductions</h3>
+        <table id="deductionsTable">
+          <thead>
+            <tr>
+              <th>Deduction Type</th>
+              <th>Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Income tax</b></td>
+              <td><input type="number" placeholder="Enter Amount" oninput="calculateTotals()"></td>
+            </tr>
+            <tr>
+              <td><b>Provident Fund</b></td>
+              <td><input type="number" placeholder="Enter Amount" oninput="calculateTotals()"></td>
+            </tr>
+          </tbody>
+        </table>
+        <span class="add-row" onclick="addRow('deductionsTable')">+ Add Deductions Row</span>
+        <div class="total">Total Deductions: ₹ <span id="totalDeductionsSummary">00.00</span></div>
+      </div>
+    </div>
+
+    <!-- Net Payable -->
+    <div class="summary-box">
+      <h3>Net Payable Summary</h3>
+      <div class="summary-row">
+        <span>Total Earnings</span>
+        <span>₹ <span id="totalEarningsMain">00.00</span></span>
+      </div>
+      <div class="summary-row">
+        <span>Total Deductions</span>
+        <span>₹ <span id="totalDeductionsMain">00.00</span></span>
+      </div>
+      <div class="net-payable">
+        <span>Total Net Payable</span>
+        <span>₹ <span id="netPayable">00.00</span></span>
+      </div>
+    </div>
+
+    <div class="button-box">
+      <button class="btn btn-print" onclick="validateAndPrint()">Print Payslip</button>
+      <button class="btn btn-reset" onclick="resetSummary()">Reset</button>
+    </div>
+    <script src="script.js"></script>
+  </div>
+</body>
+</html>
